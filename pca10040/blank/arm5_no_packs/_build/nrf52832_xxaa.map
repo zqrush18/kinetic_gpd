@@ -17,14 +17,13 @@ Section Cross References
     main.o(i.hal_timer_start) refers to main.o(i.hal_clock_lfclk_enable) for hal_clock_lfclk_enable
     main.o(i.hal_timer_start) refers to main.o(i.__NVIC_ClearPendingIRQ) for __NVIC_ClearPendingIRQ
     main.o(i.hal_timer_start) refers to main.o(i.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
-    main.o(i.m_beacon_pdu_bd_addr_default_set) refers to main.o(.constdata) for .constdata
     main.o(i.main) refers to main.o(i.hal_timer_start) for hal_timer_start
     main.o(i.main) refers to main.o(i.radio_init) for radio_init
     main.o(i.main) refers to main.o(i.gpio_init) for gpio_init
-    main.o(i.main) refers to main.o(i.m_beacon_pdu_bd_addr_default_set) for m_beacon_pdu_bd_addr_default_set
     main.o(i.main) refers to memcpya.o(.text) for __aeabi_memcpy
-    main.o(i.main) refers to main.o(i.hal_timer_timeout_set) for hal_timer_timeout_set
+    main.o(i.main) refers to main.o(i.u_crypt_aes_ccm_packet) for u_crypt_aes_ccm_packet
     main.o(i.main) refers to main.o(i.gpio_check_and_esb_tx) for gpio_check_and_esb_tx
+    main.o(i.main) refers to main.o(i.hal_timer_timeout_set) for hal_timer_timeout_set
     main.o(i.main) refers to main.o(.bss) for .bss
     main.o(i.main) refers to main.o(.constdata) for .constdata
     main.o(i.main) refers to main.o(.data) for .data
@@ -34,6 +33,20 @@ Section Cross References
     main.o(i.send_one_packet) refers to main.o(.data) for .data
     main.o(i.send_one_packet) refers to main.o(.bss) for .bss
     main.o(i.system_off) refers to boards.o(i.bsp_board_leds_off) for bsp_board_leds_off
+    main.o(i.u_crypt_aes) refers to memseta.o(.text) for __aeabi_memclr
+    main.o(i.u_crypt_aes) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_init) for nrf_crypto_aes_init
+    main.o(i.u_crypt_aes) refers to app_error.o(i.app_error_handler_bare) for app_error_handler_bare
+    main.o(i.u_crypt_aes) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_key_set) for nrf_crypto_aes_key_set
+    main.o(i.u_crypt_aes) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_iv_set) for nrf_crypto_aes_iv_set
+    main.o(i.u_crypt_aes) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_finalize) for nrf_crypto_aes_finalize
+    main.o(i.u_crypt_aes) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_uninit) for nrf_crypto_aes_uninit
+    main.o(i.u_crypt_aes) refers to mbedtls_backend_aes.o(.constdata) for g_nrf_crypto_aes_cbc_128_info
+    main.o(i.u_crypt_aes) refers to main.o(.data) for .data
+    main.o(i.u_crypt_aes) refers to main.o(.bss) for .bss
+    main.o(i.u_crypt_aes_ccm_packet) refers to memcpya.o(.text) for __aeabi_memcpy
+    main.o(i.u_crypt_aes_ccm_packet) refers to main.o(i.u_crypt_aes) for u_crypt_aes
+    main.o(i.u_crypt_aes_ccm_packet) refers to main.o(i.xor_128bit) for xor_128bit
+    main.o(i.u_crypt_aes_ccm_packet) refers to main.o(.bss) for .bss
     boards.o(i.bsp_board_button_idx_to_pin) refers to boards.o(.constdata) for .constdata
     boards.o(i.bsp_board_button_state_get) refers to boards.o(.constdata) for .constdata
     boards.o(i.bsp_board_init) refers to boards.o(i.nrf_gpio_cfg) for nrf_gpio_cfg
@@ -232,6 +245,24 @@ Section Cross References
     nrf_strerror.o(i.nrf_strerror_get) refers to nrf_strerror.o(i.nrf_strerror_find) for nrf_strerror_find
     nrf_strerror.o(i.nrf_strerror_get) refers to nrf_strerror.o(.constdata) for .constdata
     nrf_strerror.o(.constdata) refers to nrf_strerror.o(.conststring) for .conststring
+    mem_manager.o(i.block_init) refers to mem_manager.o(.data) for .data
+    mem_manager.o(i.get_block_cat) refers to mem_manager.o(.constdata) for .constdata
+    mem_manager.o(i.get_block_size) refers to mem_manager.o(i.get_block_cat) for get_block_cat
+    mem_manager.o(i.get_block_size) refers to mem_manager.o(.constdata) for .constdata
+    mem_manager.o(i.nrf_calloc) refers to mem_manager.o(i.nrf_mem_reserve) for nrf_mem_reserve
+    mem_manager.o(i.nrf_calloc) refers to memseta.o(.text) for __aeabi_memclr
+    mem_manager.o(i.nrf_free) refers to mem_manager.o(i.block_init) for block_init
+    mem_manager.o(i.nrf_free) refers to mem_manager.o(i.get_block_size) for get_block_size
+    mem_manager.o(i.nrf_free) refers to mem_manager.o(.data) for .data
+    mem_manager.o(i.nrf_free) refers to mem_manager.o(.bss) for .bss
+    mem_manager.o(i.nrf_malloc) refers to mem_manager.o(i.nrf_mem_reserve) for nrf_mem_reserve
+    mem_manager.o(i.nrf_mem_init) refers to mem_manager.o(i.block_init) for block_init
+    mem_manager.o(i.nrf_mem_init) refers to mem_manager.o(.data) for .data
+    mem_manager.o(i.nrf_mem_reserve) refers to mem_manager.o(i.get_block_cat) for get_block_cat
+    mem_manager.o(i.nrf_mem_reserve) refers to mem_manager.o(i.get_block_size) for get_block_size
+    mem_manager.o(i.nrf_mem_reserve) refers to mem_manager.o(.data) for .data
+    mem_manager.o(i.nrf_mem_reserve) refers to mem_manager.o(.constdata) for .constdata
+    mem_manager.o(i.nrf_mem_reserve) refers to mem_manager.o(.bss) for .bss
     segger_rtt.o(i.SEGGER_RTT_AllocDownBuffer) refers to segger_rtt.o(i._DoInit) for _DoInit
     segger_rtt.o(i.SEGGER_RTT_AllocDownBuffer) refers to app_util_platform.o(i.app_util_critical_region_enter) for app_util_critical_region_enter
     segger_rtt.o(i.SEGGER_RTT_AllocDownBuffer) refers to app_util_platform.o(i.app_util_critical_region_exit) for app_util_critical_region_exit
@@ -339,6 +370,135 @@ Section Cross References
     segger_rtt_printf.o(i._PrintUnsigned) refers to segger_rtt_printf.o(i._StoreChar) for _StoreChar
     segger_rtt_printf.o(i._PrintUnsigned) refers to segger_rtt_printf.o(.constdata) for .constdata
     segger_rtt_printf.o(i._StoreChar) refers to segger_rtt.o(i.SEGGER_RTT_Write) for SEGGER_RTT_Write
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to mem_manager.o(i.nrf_malloc) for nrf_malloc
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_init) for nrf_crypto_aes_init
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to mem_manager.o(i.nrf_free) for nrf_free
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_key_set) for nrf_crypto_aes_key_set
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_iv_set) for nrf_crypto_aes_iv_set
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_finalize) for nrf_crypto_aes_finalize
+    nrf_crypto_aes.o(i.nrf_crypto_aes_crypt) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_uninit) for nrf_crypto_aes_uninit
+    nrf_crypto_aes.o(i.nrf_crypto_aes_finalize) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    nrf_crypto_aes.o(i.nrf_crypto_aes_finalize) refers to nrf_crypto_aes.o(i.nrf_crypto_aes_uninit) for nrf_crypto_aes_uninit
+    nrf_crypto_aes.o(i.nrf_crypto_aes_init) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    nrf_crypto_aes.o(i.nrf_crypto_aes_iv_get) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    nrf_crypto_aes.o(i.nrf_crypto_aes_iv_set) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    nrf_crypto_aes.o(i.nrf_crypto_aes_key_set) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    nrf_crypto_aes.o(i.nrf_crypto_aes_uninit) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    nrf_crypto_aes.o(i.nrf_crypto_aes_update) refers to nrf_crypto_aes.o(i.context_verify) for context_verify
+    mbedtls_backend_aes.o(i.backend_mbedtls_finalize) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(i.backend_mbedtls_init) refers to memseta.o(.text) for __aeabi_memclr4
+    mbedtls_backend_aes.o(i.backend_mbedtls_init) refers to aes.o(i.mbedtls_aes_init) for mbedtls_aes_init
+    mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) refers to memcpya.o(.text) for __aeabi_memcpy
+    mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) refers to memcpya.o(.text) for __aeabi_memcpy
+    mbedtls_backend_aes.o(i.backend_mbedtls_key_set) refers to aes.o(i.mbedtls_aes_setkey_dec) for mbedtls_aes_setkey_dec
+    mbedtls_backend_aes.o(i.backend_mbedtls_key_set) refers to aes.o(i.mbedtls_aes_setkey_enc) for mbedtls_aes_setkey_enc
+    mbedtls_backend_aes.o(i.backend_mbedtls_key_set) refers to mbedtls_backend_aes.o(i.result_get) for result_get
+    mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) refers to mbedtls_backend_aes.o(i.backend_mbedtls_finalize) for backend_mbedtls_finalize
+    mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) refers to nrf_crypto_aes_shared.o(i.padding_pkcs7_remove) for padding_pkcs7_remove
+    mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) refers to nrf_crypto_aes_shared.o(i.padding_pkcs7_add) for padding_pkcs7_add
+    mbedtls_backend_aes.o(i.backend_mbedtls_uninit) refers to aes.o(i.mbedtls_aes_free) for mbedtls_aes_free
+    mbedtls_backend_aes.o(i.backend_mbedtls_update) refers to aes.o(i.mbedtls_aes_crypt_cbc) for mbedtls_aes_crypt_cbc
+    mbedtls_backend_aes.o(i.backend_mbedtls_update) refers to mbedtls_backend_aes.o(i.result_get) for result_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_init) for backend_mbedtls_init
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_uninit) for backend_mbedtls_uninit
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_key_set) for backend_mbedtls_key_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) for backend_mbedtls_iv_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) for backend_mbedtls_iv_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_finalize) for backend_mbedtls_finalize
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_init) for backend_mbedtls_init
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_uninit) for backend_mbedtls_uninit
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_key_set) for backend_mbedtls_key_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) for backend_mbedtls_iv_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) for backend_mbedtls_iv_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_finalize) for backend_mbedtls_finalize
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_init) for backend_mbedtls_init
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_uninit) for backend_mbedtls_uninit
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_key_set) for backend_mbedtls_key_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) for backend_mbedtls_iv_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) for backend_mbedtls_iv_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_finalize) for backend_mbedtls_finalize
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_init) for backend_mbedtls_init
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_uninit) for backend_mbedtls_uninit
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_key_set) for backend_mbedtls_key_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) for backend_mbedtls_iv_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) for backend_mbedtls_iv_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) for backend_mbedtls_padding_finalize
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_init) for backend_mbedtls_init
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_uninit) for backend_mbedtls_uninit
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_key_set) for backend_mbedtls_key_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) for backend_mbedtls_iv_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) for backend_mbedtls_iv_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) for backend_mbedtls_padding_finalize
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_init) for backend_mbedtls_init
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_uninit) for backend_mbedtls_uninit
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_key_set) for backend_mbedtls_key_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_set) for backend_mbedtls_iv_set
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_iv_get) for backend_mbedtls_iv_get
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_update) for backend_mbedtls_update
+    mbedtls_backend_aes.o(.constdata) refers to mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize) for backend_mbedtls_padding_finalize
+    aes.o(i.aes_gen_tables) refers to aes.o(.bss) for .bss
+    aes.o(i.mbedtls_aes_crypt_cbc) refers to memcpya.o(.text) for __aeabi_memcpy
+    aes.o(i.mbedtls_aes_crypt_cbc) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_crypt_cfb128) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_crypt_cfb8) refers to memcpya.o(.text) for __aeabi_memcpy
+    aes.o(i.mbedtls_aes_crypt_cfb8) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_crypt_ctr) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_crypt_ecb) refers to aes.o(i.mbedtls_internal_aes_decrypt) for mbedtls_internal_aes_decrypt
+    aes.o(i.mbedtls_aes_crypt_ecb) refers to aes.o(i.mbedtls_internal_aes_encrypt) for mbedtls_internal_aes_encrypt
+    aes.o(i.mbedtls_aes_crypt_ofb) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_crypt_xts) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_crypt_xts) refers to aes.o(i.mbedtls_gf128mul_x_ble) for mbedtls_gf128mul_x_ble
+    aes.o(i.mbedtls_aes_decrypt) refers to aes.o(i.mbedtls_internal_aes_decrypt) for mbedtls_internal_aes_decrypt
+    aes.o(i.mbedtls_aes_encrypt) refers to aes.o(i.mbedtls_internal_aes_encrypt) for mbedtls_internal_aes_encrypt
+    aes.o(i.mbedtls_aes_free) refers to platform_util.o(i.mbedtls_platform_zeroize) for mbedtls_platform_zeroize
+    aes.o(i.mbedtls_aes_init) refers to memseta.o(.text) for __aeabi_memclr4
+    aes.o(i.mbedtls_aes_self_test) refers to memseta.o(.text) for __aeabi_memclr4
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_init) for mbedtls_aes_init
+    aes.o(i.mbedtls_aes_self_test) refers to printf6.o(i.__0printf$6) for __2printf
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_setkey_enc) for mbedtls_aes_setkey_enc
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_setkey_dec) for mbedtls_aes_setkey_dec
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_crypt_ecb) for mbedtls_aes_crypt_ecb
+    aes.o(i.mbedtls_aes_self_test) refers to memcmp.o(.text) for memcmp
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_crypt_cbc) for mbedtls_aes_crypt_cbc
+    aes.o(i.mbedtls_aes_self_test) refers to memcpya.o(.text) for __aeabi_memcpy
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_crypt_cfb128) for mbedtls_aes_crypt_cfb128
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_crypt_ofb) for mbedtls_aes_crypt_ofb
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_crypt_ctr) for mbedtls_aes_crypt_ctr
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(.constdata) for .constdata
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_xts_init) for mbedtls_aes_xts_init
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_xts_setkey_enc) for mbedtls_aes_xts_setkey_enc
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_xts_setkey_dec) for mbedtls_aes_xts_setkey_dec
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_crypt_xts) for mbedtls_aes_crypt_xts
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_free) for mbedtls_aes_free
+    aes.o(i.mbedtls_aes_self_test) refers to aes.o(i.mbedtls_aes_xts_free) for mbedtls_aes_xts_free
+    aes.o(i.mbedtls_aes_setkey_dec) refers to aes.o(i.mbedtls_aes_init) for mbedtls_aes_init
+    aes.o(i.mbedtls_aes_setkey_dec) refers to aes.o(i.mbedtls_aes_setkey_enc) for mbedtls_aes_setkey_enc
+    aes.o(i.mbedtls_aes_setkey_dec) refers to aes.o(i.mbedtls_aes_free) for mbedtls_aes_free
+    aes.o(i.mbedtls_aes_setkey_dec) refers to aes.o(.bss) for .bss
+    aes.o(i.mbedtls_aes_setkey_enc) refers to aes.o(i.aes_gen_tables) for aes_gen_tables
+    aes.o(i.mbedtls_aes_setkey_enc) refers to aes.o(.data) for .data
+    aes.o(i.mbedtls_aes_setkey_enc) refers to aes.o(.bss) for .bss
+    aes.o(i.mbedtls_aes_xts_free) refers to aes.o(i.mbedtls_aes_free) for mbedtls_aes_free
+    aes.o(i.mbedtls_aes_xts_init) refers to aes.o(i.mbedtls_aes_init) for mbedtls_aes_init
+    aes.o(i.mbedtls_aes_xts_setkey_dec) refers to aes.o(i.mbedtls_aes_xts_decode_keys) for mbedtls_aes_xts_decode_keys
+    aes.o(i.mbedtls_aes_xts_setkey_dec) refers to aes.o(i.mbedtls_aes_setkey_enc) for mbedtls_aes_setkey_enc
+    aes.o(i.mbedtls_aes_xts_setkey_dec) refers to aes.o(i.mbedtls_aes_setkey_dec) for mbedtls_aes_setkey_dec
+    aes.o(i.mbedtls_aes_xts_setkey_enc) refers to aes.o(i.mbedtls_aes_xts_decode_keys) for mbedtls_aes_xts_decode_keys
+    aes.o(i.mbedtls_aes_xts_setkey_enc) refers to aes.o(i.mbedtls_aes_setkey_enc) for mbedtls_aes_setkey_enc
+    aes.o(i.mbedtls_internal_aes_decrypt) refers to aes.o(.bss) for .bss
+    aes.o(i.mbedtls_internal_aes_decrypt) refers to platform_util.o(i.mbedtls_platform_zeroize) for mbedtls_platform_zeroize
+    aes.o(i.mbedtls_internal_aes_encrypt) refers to aes.o(.bss) for .bss
+    aes.o(i.mbedtls_internal_aes_encrypt) refers to platform_util.o(i.mbedtls_platform_zeroize) for mbedtls_platform_zeroize
+    nrf_crypto_aes_shared.o(i.padding_pkcs7_add) refers to memcpya.o(.text) for __aeabi_memcpy
+    platform_util.o(i.mbedtls_platform_gmtime_r) refers to memcpya.o(.text) for __aeabi_memcpy4
+    platform_util.o(i.mbedtls_platform_zeroize) refers to platform_util.o(.data) for .data
+    platform_util.o(.data) refers to memseta.o(.text) for memset
     arm_startup_nrf52.o(RESET) refers to arm_startup_nrf52.o(STACK) for __initial_sp
     arm_startup_nrf52.o(RESET) refers to arm_startup_nrf52.o(.text) for Reset_Handler
     arm_startup_nrf52.o(RESET) refers to main.o(i.RADIO_IRQHandler) for RADIO_IRQHandler
@@ -358,6 +518,242 @@ Section Cross References
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
     fputc.o(i.fputc) refers (Special) to iusesemip.o(.text) for __I$use$semihosting$fputc
     fputc.o(i.fputc) refers (Special) to semi.o(.text) for __semihosting_library_function
+    printfb.o(i.__0fprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0fprintf$bare) refers to fputc.o(i.fputc) for fputc
+    printfb.o(i.__0printf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0printf$bare) refers to fputc.o(i.fputc) for fputc
+    printfb.o(i.__0printf$bare) refers to stdout.o(.data) for __stdout
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printfb.o(i.__0vfprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vfprintf$bare) refers to fputc.o(i.fputc) for fputc
+    printfb.o(i.__0vprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vprintf$bare) refers to fputc.o(i.fputc) for fputc
+    printfb.o(i.__0vprintf$bare) refers to stdout.o(.data) for __stdout
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printf0.o(i.__0fprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0fprintf$0) refers to fputc.o(i.fputc) for fputc
+    printf0.o(i.__0printf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0printf$0) refers to fputc.o(i.fputc) for fputc
+    printf0.o(i.__0printf$0) refers to stdout.o(.data) for __stdout
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf0.o(i.__0vfprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vfprintf$0) refers to fputc.o(i.fputc) for fputc
+    printf0.o(i.__0vprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vprintf$0) refers to fputc.o(i.fputc) for fputc
+    printf0.o(i.__0vprintf$0) refers to stdout.o(.data) for __stdout
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf1.o(i.__0fprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0fprintf$1) refers to fputc.o(i.fputc) for fputc
+    printf1.o(i.__0printf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0printf$1) refers to fputc.o(i.fputc) for fputc
+    printf1.o(i.__0printf$1) refers to stdout.o(.data) for __stdout
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i.__0vfprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vfprintf$1) refers to fputc.o(i.fputc) for fputc
+    printf1.o(i.__0vprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vprintf$1) refers to fputc.o(i.fputc) for fputc
+    printf1.o(i.__0vprintf$1) refers to stdout.o(.data) for __stdout
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf2.o(i.__0fprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0fprintf$2) refers to fputc.o(i.fputc) for fputc
+    printf2.o(i.__0printf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0printf$2) refers to fputc.o(i.fputc) for fputc
+    printf2.o(i.__0printf$2) refers to stdout.o(.data) for __stdout
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf2.o(i.__0vfprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vfprintf$2) refers to fputc.o(i.fputc) for fputc
+    printf2.o(i.__0vprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vprintf$2) refers to fputc.o(i.fputc) for fputc
+    printf2.o(i.__0vprintf$2) refers to stdout.o(.data) for __stdout
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf3.o(i.__0fprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0fprintf$3) refers to fputc.o(i.fputc) for fputc
+    printf3.o(i.__0printf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0printf$3) refers to fputc.o(i.fputc) for fputc
+    printf3.o(i.__0printf$3) refers to stdout.o(.data) for __stdout
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i.__0vfprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vfprintf$3) refers to fputc.o(i.fputc) for fputc
+    printf3.o(i.__0vprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vprintf$3) refers to fputc.o(i.fputc) for fputc
+    printf3.o(i.__0vprintf$3) refers to stdout.o(.data) for __stdout
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf4.o(i.__0fprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0fprintf$4) refers to fputc.o(i.fputc) for fputc
+    printf4.o(i.__0printf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0printf$4) refers to fputc.o(i.fputc) for fputc
+    printf4.o(i.__0printf$4) refers to stdout.o(.data) for __stdout
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i.__0vfprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vfprintf$4) refers to fputc.o(i.fputc) for fputc
+    printf4.o(i.__0vprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vprintf$4) refers to fputc.o(i.fputc) for fputc
+    printf4.o(i.__0vprintf$4) refers to stdout.o(.data) for __stdout
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf5.o(i.__0fprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0fprintf$5) refers to fputc.o(i.fputc) for fputc
+    printf5.o(i.__0printf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0printf$5) refers to fputc.o(i.fputc) for fputc
+    printf5.o(i.__0printf$5) refers to stdout.o(.data) for __stdout
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i.__0vfprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vfprintf$5) refers to fputc.o(i.fputc) for fputc
+    printf5.o(i.__0vprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vprintf$5) refers to fputc.o(i.fputc) for fputc
+    printf5.o(i.__0vprintf$5) refers to stdout.o(.data) for __stdout
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf6.o(i.__0fprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0fprintf$6) refers to fputc.o(i.fputc) for fputc
+    printf6.o(i.__0printf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0printf$6) refers to fputc.o(i.fputc) for fputc
+    printf6.o(i.__0printf$6) refers to stdout.o(.data) for __stdout
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i.__0vfprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vfprintf$6) refers to fputc.o(i.fputc) for fputc
+    printf6.o(i.__0vprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vprintf$6) refers to fputc.o(i.fputc) for fputc
+    printf6.o(i.__0vprintf$6) refers to stdout.o(.data) for __stdout
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_pre_padding) for _printf_pre_padding
+    printf6.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_post_padding) for _printf_post_padding
+    printf7.o(i.__0fprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0fprintf$7) refers to fputc.o(i.fputc) for fputc
+    printf7.o(i.__0printf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0printf$7) refers to fputc.o(i.fputc) for fputc
+    printf7.o(i.__0printf$7) refers to stdout.o(.data) for __stdout
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i.__0vfprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vfprintf$7) refers to fputc.o(i.fputc) for fputc
+    printf7.o(i.__0vprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vprintf$7) refers to fputc.o(i.fputc) for fputc
+    printf7.o(i.__0vprintf$7) refers to stdout.o(.data) for __stdout
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_pre_padding) for _printf_pre_padding
+    printf7.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_post_padding) for _printf_post_padding
+    printf8.o(i.__0fprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0fprintf$8) refers to fputc.o(i.fputc) for fputc
+    printf8.o(i.__0printf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0printf$8) refers to fputc.o(i.fputc) for fputc
+    printf8.o(i.__0printf$8) refers to stdout.o(.data) for __stdout
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i.__0vfprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vfprintf$8) refers to fputc.o(i.fputc) for fputc
+    printf8.o(i.__0vprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vprintf$8) refers to fputc.o(i.fputc) for fputc
+    printf8.o(i.__0vprintf$8) refers to stdout.o(.data) for __stdout
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_pre_padding) for _printf_pre_padding
+    printf8.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i.__0fprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0fprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0fprintf) refers to fputc.o(i.fputc) for fputc
+    printfa.o(i.__0printf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0printf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0printf) refers to fputc.o(i.fputc) for fputc
+    printfa.o(i.__0printf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0snprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0snprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0snprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0sprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0sprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0sprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i.__0vfprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vfprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vfprintf) refers to fputc.o(i.fputc) for fputc
+    printfa.o(i.__0vprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vprintf) refers to fputc.o(i.fputc) for fputc
+    printfa.o(i.__0vprintf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0vsnprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0vsprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i._fp_digits) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._fp_digits) refers to dmul.o(.text) for __aeabi_dmul
+    printfa.o(i._fp_digits) refers to ddiv.o(.text) for __aeabi_ddiv
+    printfa.o(i._fp_digits) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    printfa.o(i._fp_digits) refers to dadd.o(.text) for __aeabi_dadd
+    printfa.o(i._fp_digits) refers to dfixul.o(.text) for __aeabi_d2ulz
+    printfa.o(i._fp_digits) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_pre_padding) for _printf_pre_padding
+    printfa.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i._printf_core) refers to printfa.o(i._fp_digits) for _fp_digits
+    printfa.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printfa.o(i._printf_post_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_pre_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._snputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._sputc) refers (Special) to iusefp.o(.text) for __I$use$fp
     entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
     entry2.o(.ARM.Collect$$$$00002712) refers to arm_startup_nrf52.o(STACK) for __initial_sp
     entry2.o(__vectab_stack_and_reset_area) refers to arm_startup_nrf52.o(STACK) for __initial_sp
@@ -365,7 +761,18 @@ Section Cross References
     entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
     entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(i.main) for main
     entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(i.main) for main
+    uldiv.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    uldiv.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llsshr.o(.text) for __aeabi_lasr
+    dadd.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dmul.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    ddiv.o(.text) refers to depilogue.o(.text) for _double_round
+    dfixul.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dfixul.o(.text) refers to llshl.o(.text) for __aeabi_llsl
     init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+    depilogue.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    depilogue.o(.text) refers to llushr.o(.text) for __aeabi_llsr
 
 
 ==============================================================================
@@ -496,7 +903,6 @@ Removing Unused input sections from the image.
     Removing app_error.o(.rev16_text), (4 bytes).
     Removing app_error.o(.revsh_text), (4 bytes).
     Removing app_error.o(.rrx_text), (6 bytes).
-    Removing app_error.o(i.app_error_handler_bare), (22 bytes).
     Removing app_error.o(i.app_error_save_and_stop), (100 bytes).
     Removing app_error.o(.bss), (32 bytes).
     Removing app_error_handler_keil.o(.rev16_text), (4 bytes).
@@ -506,7 +912,6 @@ Removing Unused input sections from the image.
     Removing app_error_weak.o(.rev16_text), (4 bytes).
     Removing app_error_weak.o(.revsh_text), (4 bytes).
     Removing app_error_weak.o(.rrx_text), (6 bytes).
-    Removing app_error_weak.o(i.app_error_fault_handler), (48 bytes).
     Removing app_util_platform.o(.rev16_text), (4 bytes).
     Removing app_util_platform.o(.revsh_text), (4 bytes).
     Removing app_util_platform.o(.rrx_text), (6 bytes).
@@ -591,6 +996,25 @@ Removing Unused input sections from the image.
     Removing nrf_strerror.o(i.nrf_strerror_get), (20 bytes).
     Removing nrf_strerror.o(.constdata), (300 bytes).
     Removing nrf_strerror.o(.conststring), (957 bytes).
+    Removing mem_manager.o(.rev16_text), (4 bytes).
+    Removing mem_manager.o(.revsh_text), (4 bytes).
+    Removing mem_manager.o(.rrx_text), (6 bytes).
+    Removing mem_manager.o(i.block_init), (32 bytes).
+    Removing mem_manager.o(i.get_block_cat), (60 bytes).
+    Removing mem_manager.o(i.get_block_size), (24 bytes).
+    Removing mem_manager.o(i.nrf_calloc), (36 bytes).
+    Removing mem_manager.o(i.nrf_free), (40 bytes).
+    Removing mem_manager.o(i.nrf_malloc), (24 bytes).
+    Removing mem_manager.o(i.nrf_mem_init), (24 bytes).
+    Removing mem_manager.o(i.nrf_mem_reserve), (128 bytes).
+    Removing mem_manager.o(i.nrf_realloc), (2 bytes).
+    Removing mem_manager.o(.bss), (32 bytes).
+    Removing mem_manager.o(.constdata), (112 bytes).
+    Removing mem_manager.o(.constdata), (13 bytes).
+    Removing mem_manager.o(.constdata), (16 bytes).
+    Removing mem_manager.o(.constdata), (11 bytes).
+    Removing mem_manager.o(.constdata), (9 bytes).
+    Removing mem_manager.o(.data), (8 bytes).
     Removing nrf_log_backend_rtt.o(.rev16_text), (4 bytes).
     Removing nrf_log_backend_rtt.o(.revsh_text), (4 bytes).
     Removing nrf_log_backend_rtt.o(.rrx_text), (6 bytes).
@@ -669,14 +1093,59 @@ Removing Unused input sections from the image.
     Removing segger_rtt_printf.o(i._PrintUnsigned), (212 bytes).
     Removing segger_rtt_printf.o(i._StoreChar), (62 bytes).
     Removing segger_rtt_printf.o(.constdata), (16 bytes).
+    Removing nrf_crypto_aes.o(.rev16_text), (4 bytes).
+    Removing nrf_crypto_aes.o(.revsh_text), (4 bytes).
+    Removing nrf_crypto_aes.o(.rrx_text), (6 bytes).
+    Removing nrf_crypto_aes.o(i.nrf_crypto_aes_crypt), (140 bytes).
+    Removing nrf_crypto_aes.o(i.nrf_crypto_aes_iv_get), (68 bytes).
+    Removing nrf_crypto_aes.o(i.nrf_crypto_aes_update), (78 bytes).
+    Removing mbedtls_backend_aes.o(.rev16_text), (4 bytes).
+    Removing mbedtls_backend_aes.o(.revsh_text), (4 bytes).
+    Removing mbedtls_backend_aes.o(.rrx_text), (6 bytes).
+    Removing mbedtls_backend_aes.o(i.backend_mbedtls_padding_finalize), (144 bytes).
+    Removing mbedtls_backend_aes.o(.constdata), (36 bytes).
+    Removing mbedtls_backend_aes.o(.constdata), (36 bytes).
+    Removing mbedtls_backend_aes.o(.constdata), (36 bytes).
+    Removing mbedtls_backend_aes.o(.constdata), (36 bytes).
+    Removing mbedtls_backend_aes.o(.constdata), (36 bytes).
+    Removing mbedtls_backend_aes_aead.o(.rev16_text), (4 bytes).
+    Removing mbedtls_backend_aes_aead.o(.revsh_text), (4 bytes).
+    Removing mbedtls_backend_aes_aead.o(.rrx_text), (6 bytes).
+    Removing aes.o(i.mbedtls_aes_crypt_cfb128), (130 bytes).
+    Removing aes.o(i.mbedtls_aes_crypt_cfb8), (98 bytes).
+    Removing aes.o(i.mbedtls_aes_crypt_ctr), (108 bytes).
+    Removing aes.o(i.mbedtls_aes_crypt_ofb), (80 bytes).
+    Removing aes.o(i.mbedtls_aes_crypt_xts), (270 bytes).
+    Removing aes.o(i.mbedtls_aes_decrypt), (4 bytes).
+    Removing aes.o(i.mbedtls_aes_encrypt), (4 bytes).
+    Removing aes.o(i.mbedtls_aes_self_test), (1544 bytes).
+    Removing aes.o(i.mbedtls_aes_xts_decode_keys), (42 bytes).
+    Removing aes.o(i.mbedtls_aes_xts_free), (24 bytes).
+    Removing aes.o(i.mbedtls_aes_xts_init), (20 bytes).
+    Removing aes.o(i.mbedtls_aes_xts_setkey_dec), (64 bytes).
+    Removing aes.o(i.mbedtls_aes_xts_setkey_enc), (64 bytes).
+    Removing aes.o(i.mbedtls_gf128mul_x_ble), (214 bytes).
+    Removing aes.o(.constdata), (1660 bytes).
+    Removing nrf_crypto_aes_shared.o(.rev16_text), (4 bytes).
+    Removing nrf_crypto_aes_shared.o(.revsh_text), (4 bytes).
+    Removing nrf_crypto_aes_shared.o(.rrx_text), (6 bytes).
+    Removing nrf_crypto_aes_shared.o(i.padding_pkcs7_add), (54 bytes).
+    Removing nrf_crypto_aes_shared.o(i.padding_pkcs7_remove), (76 bytes).
+    Removing platform_util.o(i.mbedtls_platform_gmtime_r), (28 bytes).
     Removing arm_startup_nrf52.o(HEAP), (8192 bytes).
     Removing system_nrf52.o(.rev16_text), (4 bytes).
     Removing system_nrf52.o(.revsh_text), (4 bytes).
     Removing system_nrf52.o(.rrx_text), (6 bytes).
     Removing system_nrf52.o(i.SystemCoreClockUpdate), (16 bytes).
     Removing system_nrf52.o(i.nvmc_wait), (16 bytes).
+    Removing dadd.o(.text), (334 bytes).
+    Removing dmul.o(.text), (228 bytes).
+    Removing ddiv.o(.text), (222 bytes).
+    Removing dfixul.o(.text), (48 bytes).
+    Removing cdrcmple.o(.text), (48 bytes).
+    Removing depilogue.o(.text), (186 bytes).
 
-303 unused section(s) (total 21375 bytes) removed from the image.
+365 unused section(s) (total 28106 bytes) removed from the image.
 
 ==============================================================================
 
@@ -687,38 +1156,70 @@ Image Symbol Table
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
     RESET                                    0x00000000   Section      512  arm_startup_nrf52.o(RESET)
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/stdio/fflush.c          0x00000000   Number         0  fflush.o ABSOLUTE
     ../clib/microlib/stdio/fputc.c           0x00000000   Number         0  fputc.o ABSOLUTE
     ../clib/microlib/stdio/semi.s            0x00000000   Number         0  semi.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
+    ../clib/microlib/string/memcmp.c         0x00000000   Number         0  memcmp.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memset.o ABSOLUTE
     ../clib/microlib/string/strcmp.c         0x00000000   Number         0  strcmp.o ABSOLUTE
     ../clib/microlib/string/strcpy.c         0x00000000   Number         0  strcpy.o ABSOLUTE
     ../clib/microlib/string/strlen.c         0x00000000   Number         0  strlen.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusesemip.o ABSOLUTE
+    ../clib/microlib/time/gmtime.c           0x00000000   Number         0  gmtime.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
     ..\..\..\..\..\..\components\boards\boards.c 0x00000000   Number         0  boards.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\atomic\nrf_atomic.c 0x00000000   Number         0  nrf_atomic.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\balloc\nrf_balloc.c 0x00000000   Number         0  nrf_balloc.o ABSOLUTE
+    ..\..\..\..\..\..\components\libraries\crypto\backend\mbedtls\mbedtls_backend_aes.c 0x00000000   Number         0  mbedtls_backend_aes.o ABSOLUTE
+    ..\..\..\..\..\..\components\libraries\crypto\backend\mbedtls\mbedtls_backend_aes_aead.c 0x00000000   Number         0  mbedtls_backend_aes_aead.o ABSOLUTE
+    ..\..\..\..\..\..\components\libraries\crypto\nrf_crypto_aes.c 0x00000000   Number         0  nrf_crypto_aes.o ABSOLUTE
+    ..\..\..\..\..\..\components\libraries\crypto\nrf_crypto_aes_shared.c 0x00000000   Number         0  nrf_crypto_aes_shared.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\log\src\nrf_log_backend_rtt.c 0x00000000   Number         0  nrf_log_backend_rtt.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\log\src\nrf_log_backend_serial.c 0x00000000   Number         0  nrf_log_backend_serial.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\log\src\nrf_log_backend_uart.c 0x00000000   Number         0  nrf_log_backend_uart.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\log\src\nrf_log_default_backends.c 0x00000000   Number         0  nrf_log_default_backends.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\log\src\nrf_log_frontend.c 0x00000000   Number         0  nrf_log_frontend.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\log\src\nrf_log_str_formatter.c 0x00000000   Number         0  nrf_log_str_formatter.o ABSOLUTE
+    ..\..\..\..\..\..\components\libraries\mem_manager\mem_manager.c 0x00000000   Number         0  mem_manager.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\memobj\nrf_memobj.c 0x00000000   Number         0  nrf_memobj.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\ringbuf\nrf_ringbuf.c 0x00000000   Number         0  nrf_ringbuf.o ABSOLUTE
     ..\..\..\..\..\..\components\libraries\strerror\nrf_strerror.c 0x00000000   Number         0  nrf_strerror.o ABSOLUTE
@@ -729,6 +1230,8 @@ Image Symbol Table
     ..\..\..\..\..\..\components\libraries\util\nrf_assert.c 0x00000000   Number         0  nrf_assert.o ABSOLUTE
     ..\..\..\..\..\..\external\fprintf\nrf_fprintf.c 0x00000000   Number         0  nrf_fprintf.o ABSOLUTE
     ..\..\..\..\..\..\external\fprintf\nrf_fprintf_format.c 0x00000000   Number         0  nrf_fprintf_format.o ABSOLUTE
+    ..\..\..\..\..\..\external\mbedtls\library\aes.c 0x00000000   Number         0  aes.o ABSOLUTE
+    ..\..\..\..\..\..\external\mbedtls\library\platform_util.c 0x00000000   Number         0  platform_util.o ABSOLUTE
     ..\..\..\..\..\..\external\segger_rtt\SEGGER_RTT.c 0x00000000   Number         0  segger_rtt.o ABSOLUTE
     ..\..\..\..\..\..\external\segger_rtt\SEGGER_RTT_Syscalls_KEIL.c 0x00000000   Number         0  segger_rtt_syscalls_keil.o ABSOLUTE
     ..\..\..\..\..\..\external\segger_rtt\SEGGER_RTT_printf.c 0x00000000   Number         0  segger_rtt_printf.o ABSOLUTE
@@ -741,12 +1244,17 @@ Image Symbol Table
     ..\\..\\..\\..\\..\\..\\components\\boards\\boards.c 0x00000000   Number         0  boards.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\atomic\\nrf_atomic.c 0x00000000   Number         0  nrf_atomic.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\balloc\\nrf_balloc.c 0x00000000   Number         0  nrf_balloc.o ABSOLUTE
+    ..\\..\\..\\..\\..\\..\\components\\libraries\\crypto\\backend\\mbedtls\\mbedtls_backend_aes.c 0x00000000   Number         0  mbedtls_backend_aes.o ABSOLUTE
+    ..\\..\\..\\..\\..\\..\\components\\libraries\\crypto\\backend\\mbedtls\\mbedtls_backend_aes_aead.c 0x00000000   Number         0  mbedtls_backend_aes_aead.o ABSOLUTE
+    ..\\..\\..\\..\\..\\..\\components\\libraries\\crypto\\nrf_crypto_aes.c 0x00000000   Number         0  nrf_crypto_aes.o ABSOLUTE
+    ..\\..\\..\\..\\..\\..\\components\\libraries\\crypto\\nrf_crypto_aes_shared.c 0x00000000   Number         0  nrf_crypto_aes_shared.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\log\\src\\nrf_log_backend_rtt.c 0x00000000   Number         0  nrf_log_backend_rtt.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\log\\src\\nrf_log_backend_serial.c 0x00000000   Number         0  nrf_log_backend_serial.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\log\\src\\nrf_log_backend_uart.c 0x00000000   Number         0  nrf_log_backend_uart.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\log\\src\\nrf_log_default_backends.c 0x00000000   Number         0  nrf_log_default_backends.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\log\\src\\nrf_log_frontend.c 0x00000000   Number         0  nrf_log_frontend.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\log\\src\\nrf_log_str_formatter.c 0x00000000   Number         0  nrf_log_str_formatter.o ABSOLUTE
+    ..\\..\\..\\..\\..\\..\\components\\libraries\\mem_manager\\mem_manager.c 0x00000000   Number         0  mem_manager.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\memobj\\nrf_memobj.c 0x00000000   Number         0  nrf_memobj.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\ringbuf\\nrf_ringbuf.c 0x00000000   Number         0  nrf_ringbuf.o ABSOLUTE
     ..\\..\\..\\..\\..\\..\\components\\libraries\\strerror\\nrf_strerror.c 0x00000000   Number         0  nrf_strerror.o ABSOLUTE
@@ -769,6 +1277,7 @@ Image Symbol Table
     RTE\Device\nRF52832_xxAA\arm_startup_nrf52.s 0x00000000   Number         0  arm_startup_nrf52.o ABSOLUTE
     RTE\Device\nRF52832_xxAA\system_nrf52.c  0x00000000   Number         0  system_nrf52.o ABSOLUTE
     RTE\\Device\\nRF52832_xxAA\\system_nrf52.c 0x00000000   Number         0  system_nrf52.o ABSOLUTE
+    cdrcmple.s                               0x00000000   Number         0  cdrcmple.o ABSOLUTE
     dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
     handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
     init.s                                   0x00000000   Number         0  init.o ABSOLUTE
@@ -785,51 +1294,92 @@ Image Symbol Table
     .text                                    0x00000214   Section       36  arm_startup_nrf52.o(.text)
     $v0                                      0x00000214   Number         0  arm_startup_nrf52.o(.text)
     .text                                    0x00000238   Section        0  memcpya.o(.text)
-    .text                                    0x0000025c   Section       36  init.o(.text)
-    i.RADIO_IRQHandler                       0x00000280   Section        0  main.o(i.RADIO_IRQHandler)
-    i.RTC0_IRQHandler                        0x00000298   Section        0  main.o(i.RTC0_IRQHandler)
-    i.SystemInit                             0x000002bc   Section        0  system_nrf52.o(i.SystemInit)
-    i.UARTE0_UART0_IRQHandler                0x00000594   Section        0  nrfx_prs.o(i.UARTE0_UART0_IRQHandler)
-    i.__NVIC_ClearPendingIRQ                 0x000005a0   Section        0  main.o(i.__NVIC_ClearPendingIRQ)
-    __NVIC_ClearPendingIRQ                   0x000005a1   Thumb Code    26  main.o(i.__NVIC_ClearPendingIRQ)
-    i.__NVIC_EnableIRQ                       0x000005ba   Section        0  main.o(i.__NVIC_EnableIRQ)
-    __NVIC_EnableIRQ                         0x000005bb   Thumb Code    26  main.o(i.__NVIC_EnableIRQ)
-    i.__scatterload_copy                     0x000005d4   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x000005e2   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x000005e4   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i.bsp_board_init                         0x000005f4   Section        0  boards.o(i.bsp_board_init)
-    i.bsp_board_led_off                      0x00000648   Section        0  boards.o(i.bsp_board_led_off)
-    i.bsp_board_leds_off                     0x00000658   Section        0  boards.o(i.bsp_board_leds_off)
-    i.gpio_check_and_esb_tx                  0x0000066c   Section        0  main.o(i.gpio_check_and_esb_tx)
-    i.gpio_init                              0x000006b4   Section        0  main.o(i.gpio_init)
-    i.hal_clock_lfclk_enable                 0x000006f4   Section        0  main.o(i.hal_clock_lfclk_enable)
-    i.hal_radio_channel_index_set            0x00000708   Section        0  main.o(i.hal_radio_channel_index_set)
-    i.hal_radio_send                         0x0000073c   Section        0  main.o(i.hal_radio_send)
-    i.hal_timer_start                        0x00000764   Section        0  main.o(i.hal_timer_start)
-    i.hal_timer_timeout_set                  0x00000784   Section        0  main.o(i.hal_timer_timeout_set)
-    i.m_beacon_pdu_bd_addr_default_set       0x000007bc   Section        0  main.o(i.m_beacon_pdu_bd_addr_default_set)
-    m_beacon_pdu_bd_addr_default_set         0x000007bd   Thumb Code    84  main.o(i.m_beacon_pdu_bd_addr_default_set)
-    i.main                                   0x00000814   Section        0  main.o(i.main)
-    i.nrf_gpio_cfg                           0x000008a0   Section        0  boards.o(i.nrf_gpio_cfg)
-    nrf_gpio_cfg                             0x000008a1   Thumb Code    36  boards.o(i.nrf_gpio_cfg)
-    i.nrf_gpio_cfg_sense_input               0x000008c4   Section        0  main.o(i.nrf_gpio_cfg_sense_input)
-    nrf_gpio_cfg_sense_input                 0x000008c5   Thumb Code    26  main.o(i.nrf_gpio_cfg_sense_input)
-    i.nrf_gpio_pin_read                      0x000008de   Section        0  main.o(i.nrf_gpio_pin_read)
-    nrf_gpio_pin_read                        0x000008df   Thumb Code    16  main.o(i.nrf_gpio_pin_read)
-    i.nrf_gpio_pin_write                     0x000008ee   Section        0  boards.o(i.nrf_gpio_pin_write)
-    nrf_gpio_pin_write                       0x000008ef   Thumb Code    22  boards.o(i.nrf_gpio_pin_write)
-    i.nvmc_config                            0x00000904   Section        0  system_nrf52.o(i.nvmc_config)
-    i.radio_init                             0x0000091c   Section        0  main.o(i.radio_init)
-    i.send_one_packet                        0x00000998   Section        0  main.o(i.send_one_packet)
-    send_one_packet                          0x00000999   Thumb Code    46  main.o(i.send_one_packet)
-    .constdata                               0x000009d0   Section       27  main.o(.constdata)
-    delay_machine_code                       0x000009d0   Data           6  main.o(.constdata)
-    random_bd_addr                           0x000009d6   Data           6  main.o(.constdata)
-    beacon_temp_only                         0x000009dc   Data          15  main.o(.constdata)
-    .constdata                               0x000009eb   Section        8  boards.o(.constdata)
-    m_board_led_list                         0x000009eb   Data           4  boards.o(.constdata)
-    m_board_btn_list                         0x000009ef   Data           4  boards.o(.constdata)
-    .data                                    0x20000000   Section       69  main.o(.data)
+    .text                                    0x0000025c   Section        0  memseta.o(.text)
+    .text                                    0x00000280   Section       36  init.o(.text)
+    i.RADIO_IRQHandler                       0x000002a4   Section        0  main.o(i.RADIO_IRQHandler)
+    i.RTC0_IRQHandler                        0x000002bc   Section        0  main.o(i.RTC0_IRQHandler)
+    i.SystemInit                             0x000002e0   Section        0  system_nrf52.o(i.SystemInit)
+    i.UARTE0_UART0_IRQHandler                0x000005b8   Section        0  nrfx_prs.o(i.UARTE0_UART0_IRQHandler)
+    i.__NVIC_ClearPendingIRQ                 0x000005c4   Section        0  main.o(i.__NVIC_ClearPendingIRQ)
+    __NVIC_ClearPendingIRQ                   0x000005c5   Thumb Code    26  main.o(i.__NVIC_ClearPendingIRQ)
+    i.__NVIC_EnableIRQ                       0x000005de   Section        0  main.o(i.__NVIC_EnableIRQ)
+    __NVIC_EnableIRQ                         0x000005df   Thumb Code    26  main.o(i.__NVIC_EnableIRQ)
+    i.__scatterload_copy                     0x000005f8   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x00000606   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x00000608   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.aes_gen_tables                         0x00000618   Section        0  aes.o(i.aes_gen_tables)
+    aes_gen_tables                           0x00000619   Thumb Code   412  aes.o(i.aes_gen_tables)
+    i.app_error_fault_handler                0x000007cc   Section        0  app_error_weak.o(i.app_error_fault_handler)
+    i.app_error_handler_bare                 0x000007fc   Section        0  app_error.o(i.app_error_handler_bare)
+    i.backend_mbedtls_finalize               0x00000812   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_finalize)
+    backend_mbedtls_finalize                 0x00000813   Thumb Code    54  mbedtls_backend_aes.o(i.backend_mbedtls_finalize)
+    i.backend_mbedtls_init                   0x00000848   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_init)
+    backend_mbedtls_init                     0x00000849   Thumb Code    82  mbedtls_backend_aes.o(i.backend_mbedtls_init)
+    i.backend_mbedtls_iv_get                 0x0000089a   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_iv_get)
+    backend_mbedtls_iv_get                   0x0000089b   Thumb Code    20  mbedtls_backend_aes.o(i.backend_mbedtls_iv_get)
+    i.backend_mbedtls_iv_set                 0x000008ae   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_iv_set)
+    backend_mbedtls_iv_set                   0x000008af   Thumb Code    14  mbedtls_backend_aes.o(i.backend_mbedtls_iv_set)
+    i.backend_mbedtls_key_set                0x000008bc   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_key_set)
+    backend_mbedtls_key_set                  0x000008bd   Thumb Code    46  mbedtls_backend_aes.o(i.backend_mbedtls_key_set)
+    i.backend_mbedtls_uninit                 0x000008ea   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_uninit)
+    backend_mbedtls_uninit                   0x000008eb   Thumb Code    28  mbedtls_backend_aes.o(i.backend_mbedtls_uninit)
+    i.backend_mbedtls_update                 0x00000906   Section        0  mbedtls_backend_aes.o(i.backend_mbedtls_update)
+    backend_mbedtls_update                   0x00000907   Thumb Code    46  mbedtls_backend_aes.o(i.backend_mbedtls_update)
+    i.bsp_board_init                         0x00000934   Section        0  boards.o(i.bsp_board_init)
+    i.bsp_board_led_off                      0x00000988   Section        0  boards.o(i.bsp_board_led_off)
+    i.bsp_board_leds_off                     0x00000998   Section        0  boards.o(i.bsp_board_leds_off)
+    i.context_verify                         0x000009ac   Section        0  nrf_crypto_aes.o(i.context_verify)
+    context_verify                           0x000009ad   Thumb Code    26  nrf_crypto_aes.o(i.context_verify)
+    i.gpio_check_and_esb_tx                  0x000009cc   Section        0  main.o(i.gpio_check_and_esb_tx)
+    i.gpio_init                              0x00000a0c   Section        0  main.o(i.gpio_init)
+    i.hal_clock_lfclk_enable                 0x00000a4c   Section        0  main.o(i.hal_clock_lfclk_enable)
+    i.hal_radio_channel_index_set            0x00000a60   Section        0  main.o(i.hal_radio_channel_index_set)
+    i.hal_radio_send                         0x00000a94   Section        0  main.o(i.hal_radio_send)
+    i.hal_timer_start                        0x00000abc   Section        0  main.o(i.hal_timer_start)
+    i.hal_timer_timeout_set                  0x00000adc   Section        0  main.o(i.hal_timer_timeout_set)
+    i.main                                   0x00000b14   Section        0  main.o(i.main)
+    i.mbedtls_aes_crypt_cbc                  0x00000be8   Section        0  aes.o(i.mbedtls_aes_crypt_cbc)
+    i.mbedtls_aes_crypt_ecb                  0x00000c7e   Section        0  aes.o(i.mbedtls_aes_crypt_ecb)
+    i.mbedtls_aes_free                       0x00000c96   Section        0  aes.o(i.mbedtls_aes_free)
+    i.mbedtls_aes_init                       0x00000ca4   Section        0  aes.o(i.mbedtls_aes_init)
+    i.mbedtls_aes_setkey_dec                 0x00000cac   Section        0  aes.o(i.mbedtls_aes_setkey_dec)
+    i.mbedtls_aes_setkey_enc                 0x00000d78   Section        0  aes.o(i.mbedtls_aes_setkey_enc)
+    i.mbedtls_internal_aes_decrypt           0x00000f34   Section        0  aes.o(i.mbedtls_internal_aes_decrypt)
+    i.mbedtls_internal_aes_encrypt           0x000013c4   Section        0  aes.o(i.mbedtls_internal_aes_encrypt)
+    i.mbedtls_platform_zeroize               0x00001854   Section        0  platform_util.o(i.mbedtls_platform_zeroize)
+    i.nrf_crypto_aes_finalize                0x00001868   Section        0  nrf_crypto_aes.o(i.nrf_crypto_aes_finalize)
+    i.nrf_crypto_aes_init                    0x000018bc   Section        0  nrf_crypto_aes.o(i.nrf_crypto_aes_init)
+    i.nrf_crypto_aes_iv_set                  0x000018f4   Section        0  nrf_crypto_aes.o(i.nrf_crypto_aes_iv_set)
+    i.nrf_crypto_aes_key_set                 0x00001920   Section        0  nrf_crypto_aes.o(i.nrf_crypto_aes_key_set)
+    i.nrf_crypto_aes_uninit                  0x00001944   Section        0  nrf_crypto_aes.o(i.nrf_crypto_aes_uninit)
+    i.nrf_gpio_cfg                           0x00001974   Section        0  boards.o(i.nrf_gpio_cfg)
+    nrf_gpio_cfg                             0x00001975   Thumb Code    36  boards.o(i.nrf_gpio_cfg)
+    i.nrf_gpio_cfg_sense_input               0x00001998   Section        0  main.o(i.nrf_gpio_cfg_sense_input)
+    nrf_gpio_cfg_sense_input                 0x00001999   Thumb Code    26  main.o(i.nrf_gpio_cfg_sense_input)
+    i.nrf_gpio_pin_read                      0x000019b2   Section        0  main.o(i.nrf_gpio_pin_read)
+    nrf_gpio_pin_read                        0x000019b3   Thumb Code    16  main.o(i.nrf_gpio_pin_read)
+    i.nrf_gpio_pin_write                     0x000019c2   Section        0  boards.o(i.nrf_gpio_pin_write)
+    nrf_gpio_pin_write                       0x000019c3   Thumb Code    22  boards.o(i.nrf_gpio_pin_write)
+    i.nvmc_config                            0x000019d8   Section        0  system_nrf52.o(i.nvmc_config)
+    i.radio_init                             0x000019f0   Section        0  main.o(i.radio_init)
+    i.result_get                             0x00001a6c   Section        0  mbedtls_backend_aes.o(i.result_get)
+    result_get                               0x00001a6d   Thumb Code    70  mbedtls_backend_aes.o(i.result_get)
+    i.send_one_packet                        0x00001ab4   Section        0  main.o(i.send_one_packet)
+    send_one_packet                          0x00001ab5   Thumb Code    46  main.o(i.send_one_packet)
+    i.u_crypt_aes                            0x00001aec   Section        0  main.o(i.u_crypt_aes)
+    u_crypt_aes                              0x00001aed   Thumb Code   104  main.o(i.u_crypt_aes)
+    i.u_crypt_aes_ccm_packet                 0x00001b60   Section        0  main.o(i.u_crypt_aes_ccm_packet)
+    u_crypt_aes_ccm_packet                   0x00001b61   Thumb Code   188  main.o(i.u_crypt_aes_ccm_packet)
+    i.xor_128bit                             0x00001c30   Section        0  main.o(i.xor_128bit)
+    xor_128bit                               0x00001c31   Thumb Code    22  main.o(i.xor_128bit)
+    .constdata                               0x00001c50   Section       12  main.o(.constdata)
+    delay_machine_code                       0x00001c50   Data           6  main.o(.constdata)
+    random_bd_addr                           0x00001c56   Data           6  main.o(.constdata)
+    .constdata                               0x00001c5c   Section        8  boards.o(.constdata)
+    m_board_led_list                         0x00001c5c   Data           4  boards.o(.constdata)
+    m_board_btn_list                         0x00001c60   Data           4  boards.o(.constdata)
+    .constdata                               0x00001c64   Section       36  mbedtls_backend_aes.o(.constdata)
+    .data                                    0x20000000   Section       77  main.o(.data)
     m_radio_isr_called                       0x20000000   Data           1  main.o(.data)
     m_rtc_isr_called                         0x20000001   Data           1  main.o(.data)
     button_state_1                           0x2000000c   Data           4  main.o(.data)
@@ -837,22 +1387,81 @@ Image Symbol Table
     button_state_3                           0x20000014   Data           4  main.o(.data)
     button_state_4                           0x20000018   Data           4  main.o(.data)
     m_time_us                                0x2000001c   Data           4  main.o(.data)
-    tx_payload                               0x20000020   Data          37  main.o(.data)
-    .data                                    0x20000048   Section        8  nrfx_prs.o(.data)
-    m_prs_box_4                              0x20000048   Data           8  nrfx_prs.o(.data)
-    .data                                    0x20000050   Section        4  system_nrf52.o(.data)
-    __tagsym$$used                           0x20000050   Number         0  system_nrf52.o(.data)
-    .bss                                     0x20000054   Section       40  main.o(.bss)
-    m_adv_pdu                                0x20000054   Data          40  main.o(.bss)
-    STACK                                    0x20000080   Section     8192  arm_startup_nrf52.o(STACK)
+    m_key                                    0x20000020   Data          32  main.o(.data)
+    beacon_temp_only                         0x20000040   Data          13  main.o(.data)
+    .data                                    0x20000050   Section        8  nrfx_prs.o(.data)
+    m_prs_box_4                              0x20000050   Data           8  nrfx_prs.o(.data)
+    .data                                    0x20000058   Section        4  aes.o(.data)
+    aes_init_done                            0x20000058   Data           4  aes.o(.data)
+    .data                                    0x2000005c   Section        4  platform_util.o(.data)
+    memset_func                              0x2000005c   Data           4  platform_util.o(.data)
+    .data                                    0x20000060   Section        4  system_nrf52.o(.data)
+    __tagsym$$used                           0x20000060   Number         0  system_nrf52.o(.data)
+    .bss                                     0x20000064   Section       56  main.o(.bss)
+    m_iv                                     0x20000064   Data          16  main.o(.bss)
+    m_adv_pdu                                0x20000074   Data          40  main.o(.bss)
+    .bss                                     0x2000009c   Section     8744  aes.o(.bss)
+    FSb                                      0x2000009c   Data         256  aes.o(.bss)
+    FT0                                      0x2000019c   Data        1024  aes.o(.bss)
+    FT1                                      0x2000059c   Data        1024  aes.o(.bss)
+    FT2                                      0x2000099c   Data        1024  aes.o(.bss)
+    FT3                                      0x20000d9c   Data        1024  aes.o(.bss)
+    RSb                                      0x2000119c   Data         256  aes.o(.bss)
+    RT0                                      0x2000129c   Data        1024  aes.o(.bss)
+    RT1                                      0x2000169c   Data        1024  aes.o(.bss)
+    RT2                                      0x20001a9c   Data        1024  aes.o(.bss)
+    RT3                                      0x20001e9c   Data        1024  aes.o(.bss)
+    RCON                                     0x2000229c   Data          40  aes.o(.bss)
+    STACK                                    0x200022c8   Section     8192  arm_startup_nrf52.o(STACK)
 
     Global Symbols
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$EBA8$MICROLIB$REQ8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$ROPI$EBA8$MICROLIB$REQ8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
     __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
     __Vectors                                0x00000000   Data           4  arm_startup_nrf52.o(RESET)
+    _printf_a                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_c                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_charcount                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_d                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_e                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_f                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_flags                            0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_dec                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_hex                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_g                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_i                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_int_dec                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_l                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ll                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lld                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lli                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llo                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llu                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llx                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_dec                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_hex                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_oct                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ls                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_mbtowc                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_n                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_o                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_p                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_percent                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_pre_padding                      0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_return_value                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_s                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_sizespec                         0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_str                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_signed                  0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_unsigned                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_u                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wctomb                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_widthprec                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_x                                0x00000000   Number         0  stubs.o ABSOLUTE
     __cpp_initialize__aeabi_                  - Undefined Weak Reference
     __cxa_finalize                            - Undefined Weak Reference
     __decompress                              - Undefined Weak Reference
@@ -916,34 +1525,58 @@ Image Symbol Table
     __aeabi_memcpy                           0x00000239   Thumb Code    36  memcpya.o(.text)
     __aeabi_memcpy4                          0x00000239   Thumb Code     0  memcpya.o(.text)
     __aeabi_memcpy8                          0x00000239   Thumb Code     0  memcpya.o(.text)
-    __scatterload                            0x0000025d   Thumb Code    28  init.o(.text)
-    __scatterload_rt2                        0x0000025d   Thumb Code     0  init.o(.text)
-    RADIO_IRQHandler                         0x00000281   Thumb Code    16  main.o(i.RADIO_IRQHandler)
-    RTC0_IRQHandler                          0x00000299   Thumb Code    28  main.o(i.RTC0_IRQHandler)
-    SystemInit                               0x000002bd   Thumb Code   660  system_nrf52.o(i.SystemInit)
-    UARTE0_UART0_IRQHandler                  0x00000595   Thumb Code     6  nrfx_prs.o(i.UARTE0_UART0_IRQHandler)
-    __scatterload_copy                       0x000005d5   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x000005e3   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x000005e5   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    bsp_board_init                           0x000005f5   Thumb Code    80  boards.o(i.bsp_board_init)
-    bsp_board_led_off                        0x00000649   Thumb Code    10  boards.o(i.bsp_board_led_off)
-    bsp_board_leds_off                       0x00000659   Thumb Code    18  boards.o(i.bsp_board_leds_off)
-    gpio_check_and_esb_tx                    0x0000066d   Thumb Code    66  main.o(i.gpio_check_and_esb_tx)
-    gpio_init                                0x000006b5   Thumb Code    60  main.o(i.gpio_init)
-    hal_clock_lfclk_enable                   0x000006f5   Thumb Code    14  main.o(i.hal_clock_lfclk_enable)
-    hal_radio_channel_index_set              0x00000709   Thumb Code    48  main.o(i.hal_radio_channel_index_set)
-    hal_radio_send                           0x0000073d   Thumb Code    32  main.o(i.hal_radio_send)
-    hal_timer_start                          0x00000765   Thumb Code    28  main.o(i.hal_timer_start)
-    hal_timer_timeout_set                    0x00000785   Thumb Code    46  main.o(i.hal_timer_timeout_set)
-    main                                     0x00000815   Thumb Code   124  main.o(i.main)
-    nvmc_config                              0x00000905   Thumb Code    14  system_nrf52.o(i.nvmc_config)
-    radio_init                               0x0000091d   Thumb Code   102  main.o(i.radio_init)
-    Region$$Table$$Base                      0x000009f4   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x00000a14   Number         0  anon$$obj.o(Region$$Table)
+    __aeabi_memset                           0x0000025d   Thumb Code    14  memseta.o(.text)
+    __aeabi_memset4                          0x0000025d   Thumb Code     0  memseta.o(.text)
+    __aeabi_memset8                          0x0000025d   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr                           0x0000026b   Thumb Code     4  memseta.o(.text)
+    __aeabi_memclr4                          0x0000026b   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr8                          0x0000026b   Thumb Code     0  memseta.o(.text)
+    memset                                   0x0000026f   Thumb Code    18  memseta.o(.text)
+    __scatterload                            0x00000281   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x00000281   Thumb Code     0  init.o(.text)
+    RADIO_IRQHandler                         0x000002a5   Thumb Code    16  main.o(i.RADIO_IRQHandler)
+    RTC0_IRQHandler                          0x000002bd   Thumb Code    28  main.o(i.RTC0_IRQHandler)
+    SystemInit                               0x000002e1   Thumb Code   660  system_nrf52.o(i.SystemInit)
+    UARTE0_UART0_IRQHandler                  0x000005b9   Thumb Code     6  nrfx_prs.o(i.UARTE0_UART0_IRQHandler)
+    __scatterload_copy                       0x000005f9   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x00000607   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x00000609   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    app_error_fault_handler                  0x000007cd   Thumb Code    40  app_error_weak.o(i.app_error_fault_handler)
+    app_error_handler_bare                   0x000007fd   Thumb Code    22  app_error.o(i.app_error_handler_bare)
+    bsp_board_init                           0x00000935   Thumb Code    80  boards.o(i.bsp_board_init)
+    bsp_board_led_off                        0x00000989   Thumb Code    10  boards.o(i.bsp_board_led_off)
+    bsp_board_leds_off                       0x00000999   Thumb Code    18  boards.o(i.bsp_board_leds_off)
+    gpio_check_and_esb_tx                    0x000009cd   Thumb Code    58  main.o(i.gpio_check_and_esb_tx)
+    gpio_init                                0x00000a0d   Thumb Code    60  main.o(i.gpio_init)
+    hal_clock_lfclk_enable                   0x00000a4d   Thumb Code    14  main.o(i.hal_clock_lfclk_enable)
+    hal_radio_channel_index_set              0x00000a61   Thumb Code    48  main.o(i.hal_radio_channel_index_set)
+    hal_radio_send                           0x00000a95   Thumb Code    32  main.o(i.hal_radio_send)
+    hal_timer_start                          0x00000abd   Thumb Code    28  main.o(i.hal_timer_start)
+    hal_timer_timeout_set                    0x00000add   Thumb Code    46  main.o(i.hal_timer_timeout_set)
+    main                                     0x00000b15   Thumb Code   198  main.o(i.main)
+    mbedtls_aes_crypt_cbc                    0x00000be9   Thumb Code   150  aes.o(i.mbedtls_aes_crypt_cbc)
+    mbedtls_aes_crypt_ecb                    0x00000c7f   Thumb Code    24  aes.o(i.mbedtls_aes_crypt_ecb)
+    mbedtls_aes_free                         0x00000c97   Thumb Code    14  aes.o(i.mbedtls_aes_free)
+    mbedtls_aes_init                         0x00000ca5   Thumb Code     8  aes.o(i.mbedtls_aes_init)
+    mbedtls_aes_setkey_dec                   0x00000cad   Thumb Code   198  aes.o(i.mbedtls_aes_setkey_dec)
+    mbedtls_aes_setkey_enc                   0x00000d79   Thumb Code   436  aes.o(i.mbedtls_aes_setkey_enc)
+    mbedtls_internal_aes_decrypt             0x00000f35   Thumb Code  1166  aes.o(i.mbedtls_internal_aes_decrypt)
+    mbedtls_internal_aes_encrypt             0x000013c5   Thumb Code  1166  aes.o(i.mbedtls_internal_aes_encrypt)
+    mbedtls_platform_zeroize                 0x00001855   Thumb Code    16  platform_util.o(i.mbedtls_platform_zeroize)
+    nrf_crypto_aes_finalize                  0x00001869   Thumb Code    80  nrf_crypto_aes.o(i.nrf_crypto_aes_finalize)
+    nrf_crypto_aes_init                      0x000018bd   Thumb Code    50  nrf_crypto_aes.o(i.nrf_crypto_aes_init)
+    nrf_crypto_aes_iv_set                    0x000018f5   Thumb Code    44  nrf_crypto_aes.o(i.nrf_crypto_aes_iv_set)
+    nrf_crypto_aes_key_set                   0x00001921   Thumb Code    36  nrf_crypto_aes.o(i.nrf_crypto_aes_key_set)
+    nrf_crypto_aes_uninit                    0x00001945   Thumb Code    44  nrf_crypto_aes.o(i.nrf_crypto_aes_uninit)
+    nvmc_config                              0x000019d9   Thumb Code    14  system_nrf52.o(i.nvmc_config)
+    radio_init                               0x000019f1   Thumb Code   104  main.o(i.radio_init)
+    g_nrf_crypto_aes_cbc_128_info            0x00001c64   Data          36  mbedtls_backend_aes.o(.constdata)
+    Region$$Table$$Base                      0x00001c88   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x00001ca8   Number         0  anon$$obj.o(Region$$Table)
     seed                                     0x20000002   Data           3  main.o(.data)
     access_address                           0x20000005   Data           4  main.o(.data)
-    SystemCoreClock                          0x20000050   Data           4  system_nrf52.o(.data)
-    __initial_sp                             0x20002080   Data           0  arm_startup_nrf52.o(STACK)
+    SystemCoreClock                          0x20000060   Data           4  system_nrf52.o(.data)
+    __initial_sp                             0x200042c8   Data           0  arm_startup_nrf52.o(STACK)
 
 
 
@@ -953,72 +1586,108 @@ Memory Map of the image
 
   Image Entry point : 0x00000201
 
-  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x00000a68, Max: 0x00080000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x00001d0c, Max: 0x00080000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00000a14, Max: 0x00080000, ABSOLUTE)
-
-    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
-
-    0x00000000   0x00000000   0x00000200   Data   RO         2137    RESET               arm_startup_nrf52.o
-    0x00000200   0x00000200   0x00000000   Code   RO         2206  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x00000200   0x00000200   0x00000004   Code   RO         2224    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x00000204   0x00000204   0x00000004   Code   RO         2227    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x00000208   0x00000208   0x00000000   Code   RO         2229    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x00000208   0x00000208   0x00000000   Code   RO         2231    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x00000208   0x00000208   0x00000008   Code   RO         2232    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x00000210   0x00000210   0x00000000   Code   RO         2234    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x00000210   0x00000210   0x00000000   Code   RO         2236    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x00000210   0x00000210   0x00000004   Code   RO         2225    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
-    0x00000214   0x00000214   0x00000024   Code   RO         2138    .text               arm_startup_nrf52.o
-    0x00000238   0x00000238   0x00000024   Code   RO         2214    .text               mc_w.l(memcpya.o)
-    0x0000025c   0x0000025c   0x00000024   Code   RO         2240    .text               mc_w.l(init.o)
-    0x00000280   0x00000280   0x00000018   Code   RO            4    i.RADIO_IRQHandler  main.o
-    0x00000298   0x00000298   0x00000024   Code   RO            5    i.RTC0_IRQHandler   main.o
-    0x000002bc   0x000002bc   0x000002d8   Code   RO         2146    i.SystemInit        system_nrf52.o
-    0x00000594   0x00000594   0x0000000c   Code   RO          599    i.UARTE0_UART0_IRQHandler  nrfx_prs.o
-    0x000005a0   0x000005a0   0x0000001a   Code   RO            6    i.__NVIC_ClearPendingIRQ  main.o
-    0x000005ba   0x000005ba   0x0000001a   Code   RO            7    i.__NVIC_EnableIRQ  main.o
-    0x000005d4   0x000005d4   0x0000000e   Code   RO         2244    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x000005e2   0x000005e2   0x00000002   Code   RO         2245    i.__scatterload_null  mc_w.l(handlers.o)
-    0x000005e4   0x000005e4   0x0000000e   Code   RO         2246    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x000005f2   0x000005f2   0x00000002   PAD
-    0x000005f4   0x000005f4   0x00000054   Code   RO          300    i.bsp_board_init    boards.o
-    0x00000648   0x00000648   0x00000010   Code   RO          303    i.bsp_board_led_off  boards.o
-    0x00000658   0x00000658   0x00000012   Code   RO          306    i.bsp_board_leds_off  boards.o
-    0x0000066a   0x0000066a   0x00000002   PAD
-    0x0000066c   0x0000066c   0x00000048   Code   RO            9    i.gpio_check_and_esb_tx  main.o
-    0x000006b4   0x000006b4   0x00000040   Code   RO           10    i.gpio_init         main.o
-    0x000006f4   0x000006f4   0x00000014   Code   RO           13    i.hal_clock_lfclk_enable  main.o
-    0x00000708   0x00000708   0x00000034   Code   RO           14    i.hal_radio_channel_index_set  main.o
-    0x0000073c   0x0000073c   0x00000028   Code   RO           15    i.hal_radio_send    main.o
-    0x00000764   0x00000764   0x00000020   Code   RO           16    i.hal_timer_start   main.o
-    0x00000784   0x00000784   0x00000038   Code   RO           17    i.hal_timer_timeout_set  main.o
-    0x000007bc   0x000007bc   0x00000058   Code   RO           18    i.m_beacon_pdu_bd_addr_default_set  main.o
-    0x00000814   0x00000814   0x0000008c   Code   RO           19    i.main              main.o
-    0x000008a0   0x000008a0   0x00000024   Code   RO          310    i.nrf_gpio_cfg      boards.o
-    0x000008c4   0x000008c4   0x0000001a   Code   RO           20    i.nrf_gpio_cfg_sense_input  main.o
-    0x000008de   0x000008de   0x00000010   Code   RO           21    i.nrf_gpio_pin_read  main.o
-    0x000008ee   0x000008ee   0x00000016   Code   RO          311    i.nrf_gpio_pin_write  boards.o
-    0x00000904   0x00000904   0x00000018   Code   RO         2147    i.nvmc_config       system_nrf52.o
-    0x0000091c   0x0000091c   0x0000007c   Code   RO           22    i.radio_init        main.o
-    0x00000998   0x00000998   0x00000038   Code   RO           23    i.send_one_packet   main.o
-    0x000009d0   0x000009d0   0x0000001b   Data   RO           26    .constdata          main.o
-    0x000009eb   0x000009eb   0x00000008   Data   RO          312    .constdata          boards.o
-    0x000009f3   0x000009f3   0x00000001   PAD
-    0x000009f4   0x000009f4   0x00000020   Data   RO         2242    Region$$Table       anon$$obj.o
-
-
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x00000a14, Size: 0x00002080, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00001ca8, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x00000a14   0x00000045   Data   RW           27    .data               main.o
-    0x20000045   0x00000a59   0x00000003   PAD
-    0x20000048   0x00000a5c   0x00000008   Data   RW          604    .data               nrfx_prs.o
-    0x20000050   0x00000a64   0x00000004   Data   RW         2149    .data               system_nrf52.o
-    0x20000054        -       0x00000028   Zero   RW           25    .bss                main.o
-    0x2000007c   0x00000a68   0x00000004   PAD
-    0x20000080        -       0x00002000   Zero   RW         2135    STACK               arm_startup_nrf52.o
+    0x00000000   0x00000000   0x00000200   Data   RO         2781    RESET               arm_startup_nrf52.o
+    0x00000200   0x00000200   0x00000000   Code   RO         2850  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x00000200   0x00000200   0x00000004   Code   RO         3137    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x00000204   0x00000204   0x00000004   Code   RO         3140    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x00000208   0x00000208   0x00000000   Code   RO         3142    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x00000208   0x00000208   0x00000000   Code   RO         3144    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x00000208   0x00000208   0x00000008   Code   RO         3145    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x00000210   0x00000210   0x00000000   Code   RO         3147    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x00000210   0x00000210   0x00000000   Code   RO         3149    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x00000210   0x00000210   0x00000004   Code   RO         3138    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x00000214   0x00000214   0x00000024   Code   RO         2782    .text               arm_startup_nrf52.o
+    0x00000238   0x00000238   0x00000024   Code   RO         2860    .text               mc_w.l(memcpya.o)
+    0x0000025c   0x0000025c   0x00000024   Code   RO         2864    .text               mc_w.l(memseta.o)
+    0x00000280   0x00000280   0x00000024   Code   RO         3168    .text               mc_w.l(init.o)
+    0x000002a4   0x000002a4   0x00000018   Code   RO            4    i.RADIO_IRQHandler  main.o
+    0x000002bc   0x000002bc   0x00000024   Code   RO            5    i.RTC0_IRQHandler   main.o
+    0x000002e0   0x000002e0   0x000002d8   Code   RO         2790    i.SystemInit        system_nrf52.o
+    0x000005b8   0x000005b8   0x0000000c   Code   RO          744    i.UARTE0_UART0_IRQHandler  nrfx_prs.o
+    0x000005c4   0x000005c4   0x0000001a   Code   RO            6    i.__NVIC_ClearPendingIRQ  main.o
+    0x000005de   0x000005de   0x0000001a   Code   RO            7    i.__NVIC_EnableIRQ  main.o
+    0x000005f8   0x000005f8   0x0000000e   Code   RO         3180    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x00000606   0x00000606   0x00000002   Code   RO         3181    i.__scatterload_null  mc_w.l(handlers.o)
+    0x00000608   0x00000608   0x0000000e   Code   RO         3182    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x00000616   0x00000616   0x00000002   PAD
+    0x00000618   0x00000618   0x000001b4   Code   RO         2579    i.aes_gen_tables    aes.o
+    0x000007cc   0x000007cc   0x00000030   Code   RO         1233    i.app_error_fault_handler  app_error_weak.o
+    0x000007fc   0x000007fc   0x00000016   Code   RO         1157    i.app_error_handler_bare  app_error.o
+    0x00000812   0x00000812   0x00000036   Code   RO         2472    i.backend_mbedtls_finalize  mbedtls_backend_aes.o
+    0x00000848   0x00000848   0x00000052   Code   RO         2473    i.backend_mbedtls_init  mbedtls_backend_aes.o
+    0x0000089a   0x0000089a   0x00000014   Code   RO         2474    i.backend_mbedtls_iv_get  mbedtls_backend_aes.o
+    0x000008ae   0x000008ae   0x0000000e   Code   RO         2475    i.backend_mbedtls_iv_set  mbedtls_backend_aes.o
+    0x000008bc   0x000008bc   0x0000002e   Code   RO         2476    i.backend_mbedtls_key_set  mbedtls_backend_aes.o
+    0x000008ea   0x000008ea   0x0000001c   Code   RO         2478    i.backend_mbedtls_uninit  mbedtls_backend_aes.o
+    0x00000906   0x00000906   0x0000002e   Code   RO         2479    i.backend_mbedtls_update  mbedtls_backend_aes.o
+    0x00000934   0x00000934   0x00000054   Code   RO          445    i.bsp_board_init    boards.o
+    0x00000988   0x00000988   0x00000010   Code   RO          448    i.bsp_board_led_off  boards.o
+    0x00000998   0x00000998   0x00000012   Code   RO          451    i.bsp_board_leds_off  boards.o
+    0x000009aa   0x000009aa   0x00000002   PAD
+    0x000009ac   0x000009ac   0x00000020   Code   RO         2361    i.context_verify    nrf_crypto_aes.o
+    0x000009cc   0x000009cc   0x00000040   Code   RO            9    i.gpio_check_and_esb_tx  main.o
+    0x00000a0c   0x00000a0c   0x00000040   Code   RO           10    i.gpio_init         main.o
+    0x00000a4c   0x00000a4c   0x00000014   Code   RO           13    i.hal_clock_lfclk_enable  main.o
+    0x00000a60   0x00000a60   0x00000034   Code   RO           14    i.hal_radio_channel_index_set  main.o
+    0x00000a94   0x00000a94   0x00000028   Code   RO           15    i.hal_radio_send    main.o
+    0x00000abc   0x00000abc   0x00000020   Code   RO           16    i.hal_timer_start   main.o
+    0x00000adc   0x00000adc   0x00000038   Code   RO           17    i.hal_timer_timeout_set  main.o
+    0x00000b14   0x00000b14   0x000000d4   Code   RO           18    i.main              main.o
+    0x00000be8   0x00000be8   0x00000096   Code   RO         2580    i.mbedtls_aes_crypt_cbc  aes.o
+    0x00000c7e   0x00000c7e   0x00000018   Code   RO         2584    i.mbedtls_aes_crypt_ecb  aes.o
+    0x00000c96   0x00000c96   0x0000000e   Code   RO         2589    i.mbedtls_aes_free  aes.o
+    0x00000ca4   0x00000ca4   0x00000008   Code   RO         2590    i.mbedtls_aes_init  aes.o
+    0x00000cac   0x00000cac   0x000000cc   Code   RO         2592    i.mbedtls_aes_setkey_dec  aes.o
+    0x00000d78   0x00000d78   0x000001bc   Code   RO         2593    i.mbedtls_aes_setkey_enc  aes.o
+    0x00000f34   0x00000f34   0x0000048e   Code   RO         2600    i.mbedtls_internal_aes_decrypt  aes.o
+    0x000013c2   0x000013c2   0x00000002   PAD
+    0x000013c4   0x000013c4   0x0000048e   Code   RO         2601    i.mbedtls_internal_aes_encrypt  aes.o
+    0x00001852   0x00001852   0x00000002   PAD
+    0x00001854   0x00001854   0x00000014   Code   RO         2757    i.mbedtls_platform_zeroize  platform_util.o
+    0x00001868   0x00001868   0x00000054   Code   RO         2363    i.nrf_crypto_aes_finalize  nrf_crypto_aes.o
+    0x000018bc   0x000018bc   0x00000038   Code   RO         2364    i.nrf_crypto_aes_init  nrf_crypto_aes.o
+    0x000018f4   0x000018f4   0x0000002c   Code   RO         2366    i.nrf_crypto_aes_iv_set  nrf_crypto_aes.o
+    0x00001920   0x00001920   0x00000024   Code   RO         2367    i.nrf_crypto_aes_key_set  nrf_crypto_aes.o
+    0x00001944   0x00001944   0x00000030   Code   RO         2368    i.nrf_crypto_aes_uninit  nrf_crypto_aes.o
+    0x00001974   0x00001974   0x00000024   Code   RO          455    i.nrf_gpio_cfg      boards.o
+    0x00001998   0x00001998   0x0000001a   Code   RO           19    i.nrf_gpio_cfg_sense_input  main.o
+    0x000019b2   0x000019b2   0x00000010   Code   RO           20    i.nrf_gpio_pin_read  main.o
+    0x000019c2   0x000019c2   0x00000016   Code   RO          456    i.nrf_gpio_pin_write  boards.o
+    0x000019d8   0x000019d8   0x00000018   Code   RO         2791    i.nvmc_config       system_nrf52.o
+    0x000019f0   0x000019f0   0x0000007c   Code   RO           21    i.radio_init        main.o
+    0x00001a6c   0x00001a6c   0x00000046   Code   RO         2480    i.result_get        mbedtls_backend_aes.o
+    0x00001ab2   0x00001ab2   0x00000002   PAD
+    0x00001ab4   0x00001ab4   0x00000038   Code   RO           22    i.send_one_packet   main.o
+    0x00001aec   0x00001aec   0x00000074   Code   RO           24    i.u_crypt_aes       main.o
+    0x00001b60   0x00001b60   0x000000d0   Code   RO           25    i.u_crypt_aes_ccm_packet  main.o
+    0x00001c30   0x00001c30   0x00000016   Code   RO           26    i.xor_128bit        main.o
+    0x00001c46   0x00001c46   0x0000000a   PAD
+    0x00001c50   0x00001c50   0x0000000c   Data   RO           28    .constdata          main.o
+    0x00001c5c   0x00001c5c   0x00000008   Data   RO          457    .constdata          boards.o
+    0x00001c64   0x00001c64   0x00000024   Data   RO         2481    .constdata          mbedtls_backend_aes.o
+    0x00001c88   0x00001c88   0x00000020   Data   RO         3178    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x00001ca8, Size: 0x000042c8, Max: 0x00010000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x00001ca8   0x0000004d   Data   RW           30    .data               main.o
+    0x2000004d   0x00001cf5   0x00000003   PAD
+    0x20000050   0x00001cf8   0x00000008   Data   RW          749    .data               nrfx_prs.o
+    0x20000058   0x00001d00   0x00000004   Data   RW         2604    .data               aes.o
+    0x2000005c   0x00001d04   0x00000004   Data   RW         2758    .data               platform_util.o
+    0x20000060   0x00001d08   0x00000004   Data   RW         2793    .data               system_nrf52.o
+    0x20000064        -       0x00000038   Zero   RW           27    .bss                main.o
+    0x2000009c        -       0x00002228   Zero   RW         2602    .bss                aes.o
+    0x200022c4   0x00001d0c   0x00000004   PAD
+    0x200022c8        -       0x00002000   Zero   RW         2779    STACK               arm_startup_nrf52.o
 
 
 ==============================================================================
@@ -1028,17 +1697,23 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-         0          0          0          0          0      30051   app_error_weak.o
+      3612         54          0          4       8744      14264   aes.o
+        22          0          0          0          0       2489   app_error.o
+         0          0          0          0          0        400   app_error_handler_keil.o
+        48          8          0          0          0      30825   app_error_weak.o
         36          8        512          0       8192        916   arm_startup_nrf52.o
        176         10          8          0          0       8525   boards.o
-       898        110         27         69         40      88443   main.o
+      1220        134         12         77         56      99488   main.o
+       360          0         36          0          0      10180   mbedtls_backend_aes.o
+       300         20          0          0          0      14170   nrf_crypto_aes.o
         12          6          0          8          0       2010   nrfx_prs.o
+        20          4          0          4          0       1691   platform_util.o
        752         78          0          4          0      32157   system_nrf52.o
 
     ----------------------------------------------------------------------
-      1876        212        580         84       8236     162102   Object Totals
+      6576        322        600        100      16996     217115   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-         2          0          1          3          4          0   (incl. Padding)
+        18          0          0          3          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1055,19 +1730,20 @@ Image component sizes
         30          0          0          0          0          0   handlers.o
         36          8          0          0          0         68   init.o
         36          0          0          0          0         68   memcpya.o
+        36          0          0          0          0        108   memseta.o
 
     ----------------------------------------------------------------------
-       124         16          0          0          0        136   Library Totals
+       160         16          0          0          0        244   Library Totals
          2          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
 
-       122         16          0          0          0        136   mc_w.l
+       158         16          0          0          0        244   mc_w.l
 
     ----------------------------------------------------------------------
-       124         16          0          0          0        136   Library Totals
+       160         16          0          0          0        244   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -1076,15 +1752,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      2000        228        580         84       8236     160442   Grand Totals
-      2000        228        580         84       8236     160442   ELF Image Totals
-      2000        228        580         84          0          0   ROM Totals
+      6736        338        600        100      16996     212711   Grand Totals
+      6736        338        600        100      16996     212711   ELF Image Totals
+      6736        338        600        100          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 2580 (   2.52kB)
-    Total RW  Size (RW Data + ZI Data)              8320 (   8.13kB)
-    Total ROM Size (Code + RO Data + RW Data)       2664 (   2.60kB)
+    Total RO  Size (Code + RO Data)                 7336 (   7.16kB)
+    Total RW  Size (RW Data + ZI Data)             17096 (  16.70kB)
+    Total ROM Size (Code + RO Data + RW Data)       7436 (   7.26kB)
 
 ==============================================================================
 

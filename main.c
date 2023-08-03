@@ -51,6 +51,10 @@
 #include "boards.h"
 #include "app_util.h"
 
+#include "nrf_crypto.h"
+
+
+#define NRF_CRYPTO_MBEDTLS_AES_IV_SIZE  (16)
 #define RESET_MEMORY_TEST_BYTE  (0x0DUL)        /**< Known sequence written to a special register to check if this wake up is from System OFF. */
 #define RAM_RETENTION_OFF       (0x00000003UL)  /**< The flag used to turn off RAM retention on nRF52. */
 
@@ -58,15 +62,15 @@
 #define BTN_RELEASED    1                       /**< Value of a released button. */
 
 #define BD_ADDR_OFFS                (3)     /* BLE device address offest of the beacon advertising pdu. */
+#define BD_SEQUENCE_OFFS						(13)
+#define BD_KEY_OFFS									(17)
+#define BD_AES_OFFS									(18)
 #define M_BD_ADDR_SIZE              (6)     /* BLE device address size. */
 
 //#define NRF_ESB_LEGACY
 
 /*lint -save -esym(40, BUTTON_1) -esym(40, BUTTON_2) -esym(40, BUTTON_3) -esym(40, BUTTON_4) -esym(40, LED_1) -esym(40, LED_2) -esym(40, LED_3) -esym(40, LED_4) */
 
-static nrf_esb_payload_t tx_payload = NRF_ESB_CREATE_PAYLOAD(0, 27, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x14, 0xFF, 0x01, 0x02, 0x03, 0x04, 
-																													   0x00, 0x11, 0x07, 0x33, 0x01, 0x04, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x04, 0xAA);
-static nrf_esb_payload_t rx_payload;
 static uint32_t button_state_1;
 static uint32_t button_state_2;
 static uint32_t button_state_3;
@@ -74,6 +78,12 @@ static uint32_t button_state_4;
 static volatile bool esb_completed = false;
 static uint8_t m_adv_pdu[40];               /* The RAM representation of the advertising PDU. */
 static uint32_t m_time_us; 
+
+static uint8_t m_key[32] = {0xA5,0xD5,0xAA,0xEF,0x2C,0x0B,0x4F,0x25,0x37,0xB8,0xA5,0xE6,0x3A,0xB9,0x6C,0x27};
+
+static uint8_t   m_iv[NRF_CRYPTO_MBEDTLS_AES_IV_SIZE] = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+
+
 
 static bool volatile m_radio_isr_called;    /* Indicates that the radio ISR has executed. */
 static bool volatile m_rtc_isr_called;      /* Indicates that the RTC ISR has executed. */
@@ -225,12 +235,18 @@ static void m_beacon_pdu_bd_addr_default_set(uint8_t * p_beacon_pdu)
     if ( ( NRF_FICR->DEVICEADDR[0]           != 0xFFFFFFFF)
     ||   ((NRF_FICR->DEVICEADDR[1] & 0xFFFF) != 0xFFFF) )
     {
-        p_beacon_pdu[BD_ADDR_OFFS    ] = (NRF_FICR->DEVICEADDR[0]      ) & 0xFF;
-        p_beacon_pdu[BD_ADDR_OFFS + 1] = (NRF_FICR->DEVICEADDR[0] >>  8) & 0xFF;
-        p_beacon_pdu[BD_ADDR_OFFS + 2] = (NRF_FICR->DEVICEADDR[0] >> 16) & 0xFF;
-        p_beacon_pdu[BD_ADDR_OFFS + 3] = (NRF_FICR->DEVICEADDR[0] >> 24)       ;
-        p_beacon_pdu[BD_ADDR_OFFS + 4] = 0x86;
-        p_beacon_pdu[BD_ADDR_OFFS + 5] = 0xEB;
+//        p_beacon_pdu[BD_ADDR_OFFS    ] = (NRF_FICR->DEVICEADDR[0]      ) & 0xFF;
+//        p_beacon_pdu[BD_ADDR_OFFS + 1] = (NRF_FICR->DEVICEADDR[0] >>  8) & 0xFF;
+//        p_beacon_pdu[BD_ADDR_OFFS + 2] = (NRF_FICR->DEVICEADDR[0] >> 16) & 0xFF;
+//        p_beacon_pdu[BD_ADDR_OFFS + 3] = (NRF_FICR->DEVICEADDR[0] >> 24)       ;
+//        p_beacon_pdu[BD_ADDR_OFFS + 4] = 0x86;
+//        p_beacon_pdu[BD_ADDR_OFFS + 5] = 0xEB;
+		    p_beacon_pdu[BD_ADDR_OFFS 	 ] = 0x67;	    
+			  p_beacon_pdu[BD_ADDR_OFFS + 1] = 0x9D;
+			  p_beacon_pdu[BD_ADDR_OFFS + 2] = 0x03;
+			  p_beacon_pdu[BD_ADDR_OFFS + 3] = 0x00;
+			  p_beacon_pdu[BD_ADDR_OFFS + 4] = 0x15;
+			  p_beacon_pdu[BD_ADDR_OFFS + 5] = 0xE2;
     }
     else
     {
@@ -241,18 +257,101 @@ static void m_beacon_pdu_bd_addr_default_set(uint8_t * p_beacon_pdu)
     p_beacon_pdu[1] = (p_beacon_pdu[1] == 0) ? M_BD_ADDR_SIZE : p_beacon_pdu[1];
 }
 
+static void u_crypt_aes(uint8_t * plain_in, uint8_t * plain_out)
+{
+	  ret_code_t  ret_val;
+	  size_t len_out;
+	  nrf_crypto_aes_context_t cbc_mac_128_ctx;
+	
+    memset(plain_out, 0, 16);	
+	
+	  ret_val = nrf_crypto_aes_init(&cbc_mac_128_ctx,
+                                  &g_nrf_crypto_aes_cbc_128_info,
+                                  NRF_CRYPTO_ENCRYPT);
+	  
+    APP_ERROR_CHECK(ret_val);
+
+		 /* Set encryption key */
+    ret_val = nrf_crypto_aes_key_set(&cbc_mac_128_ctx, m_key);
+	
+	  APP_ERROR_CHECK(ret_val);
+
+    ret_val = nrf_crypto_aes_iv_set(&cbc_mac_128_ctx, m_iv);
+    APP_ERROR_CHECK(ret_val);
+	
+	  len_out = 16;
+  	
+		ret_val = nrf_crypto_aes_finalize(&cbc_mac_128_ctx,
+                                      (uint8_t *)plain_in,
+                                      16,
+                                      (uint8_t *)plain_out,
+                                      &len_out);
+    APP_ERROR_CHECK(ret_val);
+
+    ret_val = nrf_crypto_aes_uninit(&cbc_mac_128_ctx);
+    APP_ERROR_CHECK(ret_val);
+		
+}
+
+
+static void xor_128bit(uint8_t * data1_ptr, uint8_t * data2_ptr)
+{
+    uint8_t i;
+
+    for(i=0;i<16;i++)
+    {
+        data1_ptr[i] ^= data2_ptr[i];
+		}
+}	
+
+static void u_crypt_aes_ccm_packet(void)
+{
+		uint8_t nonce[13];
+		uint8_t input_data[16] = {0x00,0x09,0x0C,0xFF,0xDA,0x03,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
+		uint8_t b0_tmp[16];
+		uint8_t a0_tmp[16];
+		uint8_t xx_tmp[16];
+		
+		memset(nonce, 0, 13);
+		memcpy(nonce, &(m_adv_pdu[BD_ADDR_OFFS]),6);
+		//memcpy(nonce+6, (uint8_t *)m_boot_cnt, 4);
+		nonce[6] = m_adv_pdu[BD_SEQUENCE_OFFS];
+		nonce[7] = m_adv_pdu[BD_SEQUENCE_OFFS+1];
+		nonce[8] = m_adv_pdu[BD_SEQUENCE_OFFS+2];
+		nonce[9] = m_adv_pdu[BD_SEQUENCE_OFFS+3];
+		input_data[6] = m_adv_pdu[BD_SEQUENCE_OFFS];
+		input_data[7] = m_adv_pdu[BD_SEQUENCE_OFFS+1];
+		input_data[8] = m_adv_pdu[BD_SEQUENCE_OFFS+2];
+		input_data[9] = m_adv_pdu[BD_SEQUENCE_OFFS+3];
+		input_data[10] = m_adv_pdu[BD_KEY_OFFS];;
+		memset(b0_tmp ,0 , sizeof(b0_tmp));
+		memset(a0_tmp ,0 , sizeof(a0_tmp));
+		b0_tmp[0] = 0x49;
+		memcpy(b0_tmp+1,nonce,13);
+		u_crypt_aes(b0_tmp,xx_tmp);
+		xor_128bit(xx_tmp,input_data);
+		u_crypt_aes(xx_tmp,b0_tmp);
+				
+		a0_tmp[0] = 0x01;
+		memcpy(a0_tmp+1,nonce,13);
+		u_crypt_aes(a0_tmp,xx_tmp);
+		xor_128bit(b0_tmp,xx_tmp);
+		
+		memcpy(&(m_adv_pdu[BD_AES_OFFS]),b0_tmp,4);		
+}	
+
+
 /* Resets the sensor data of the sensor beacon PDU.
  */
 static void m_beacon_pdu_data_set(uint8_t * p_beacon_pdu)
 {
-    static const uint8_t beacon_temp_only[15] = 
+    static uint8_t beacon_temp_only[13] = 
     {
-        0x02,
-        0x01, 0x04,
-        0x03,
-        0x19, 0x00, 0x03,
-        0x07,
-        0x09, 0x54, 0x65, 0x6D, 0x70, 0x6F, 0x20,
+        0x0C,
+        0xFF,0xDA,0x03,
+        0x05,0x06,0x00,0x00,									//sequence num
+        0x04,																	//key status		
+				0x00,0x00,0x00,0x00,									//calculated signature
     };
     memcpy(&(p_beacon_pdu[3 + M_BD_ADDR_SIZE]), &(beacon_temp_only[0]), sizeof(beacon_temp_only));
     p_beacon_pdu[1] = M_BD_ADDR_SIZE + sizeof(beacon_temp_only);
@@ -296,6 +395,7 @@ uint32_t radio_init( void )
     NRF_RADIO->CRCINIT = ((uint32_t)seed[0]) | ((uint32_t)seed[1])<<8 | ((uint32_t)seed[2])<<16;
 
     NRF_RADIO->INTENSET = (RADIO_INTENSET_DISABLED_Enabled << RADIO_INTENSET_DISABLED_Pos);
+		return NRF_SUCCESS;
 }
 
 void hal_radio_send(uint8_t *p_data)
@@ -331,7 +431,6 @@ static void send_one_packet(uint8_t channel_index)
 
 uint32_t gpio_check_and_esb_tx()
 {
-    uint32_t err_code;
     button_state_1 = nrf_gpio_pin_read(BUTTON_1);
     button_state_2 = nrf_gpio_pin_read(BUTTON_2);
     button_state_3 = nrf_gpio_pin_read(BUTTON_3);
@@ -354,7 +453,6 @@ uint32_t gpio_check_and_esb_tx()
     }
     if ((button_state_1 + button_state_2 + button_state_3 + button_state_4 == BTN_PRESSED + 3 * BTN_RELEASED)||1)
     {
-        tx_payload.noack = false;
         send_one_packet(37);
 
         send_one_packet(38);
@@ -427,7 +525,6 @@ void hal_timer_timeout_set(uint32_t timeout_us)
 
 int main(void)
 {
-    uint32_t err_code;
     // Initialize
  //   clocks_start();
 	  hal_timer_start();
@@ -443,14 +540,15 @@ int main(void)
 	  m_beacon_pdu_init(&(m_adv_pdu[0]));
     m_beacon_pdu_bd_addr_default_set(&(m_adv_pdu[0]));
 	  m_beacon_pdu_data_set(&(m_adv_pdu[0])); 
+	  u_crypt_aes_ccm_packet();
 	
-	  m_time_us = 100000; 
+	  m_time_us = 2000; 
     while (true)
     {
-			  err_code = gpio_check_and_esb_tx();
+			  gpio_check_and_esb_tx();
 			  hal_clock_hfclk_disable();
 			  m_rtc_isr_called = false;
-				m_time_us += 100000;
+				m_time_us += 20000;
         hal_timer_timeout_set(m_time_us);
         while ( !m_rtc_isr_called )
         {
@@ -458,7 +556,7 @@ int main(void)
         }
 			  hal_clock_hfclk_enable();
 				m_rtc_isr_called = false;
-			  m_time_us += 1600;
+			  m_time_us += 1000;
         hal_timer_timeout_set(m_time_us);
         while ( !m_rtc_isr_called )
         {

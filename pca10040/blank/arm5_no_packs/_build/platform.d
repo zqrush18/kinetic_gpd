@@ -1,0 +1,11 @@
+.\_build\platform.o: ..\..\..\..\..\..\external\mbedtls\library\platform.c
+.\_build\platform.o: ..\..\..\..\..\..\external\mbedtls\include\mbedtls/config.h
+.\_build\platform.o: ..\..\..\..\..\..\external\mbedtls\include\mbedtls/check_config.h
+.\_build\platform.o: C:\Keil_v5\MDK\ARM\ARMCC\Bin\..\include\limits.h
+.\_build\platform.o: ..\..\..\..\..\..\external\mbedtls\include\mbedtls/platform.h
+.\_build\platform.o: ..\..\..\..\..\..\external\mbedtls\include\mbedtls/platform_time.h
+.\_build\platform.o: C:\Keil_v5\MDK\ARM\ARMCC\Bin\..\include\time.h
+.\_build\platform.o: C:\Keil_v5\MDK\ARM\ARMCC\Bin\..\include\stdio.h
+.\_build\platform.o: C:\Keil_v5\MDK\ARM\ARMCC\Bin\..\include\stdlib.h
+.\_build\platform.o: ..\..\..\..\..\..\external\mbedtls\include\mbedtls/platform_util.h
+.\_build\platform.o: C:\Keil_v5\MDK\ARM\ARMCC\Bin\..\include\stddef.h
