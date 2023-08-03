@@ -431,6 +431,7 @@ int main(void)
     // Initialize
  //   clocks_start();
 	  hal_timer_start();
+		hal_clock_hfclk_enable();
     radio_init();
 
     gpio_init();
@@ -446,14 +447,6 @@ int main(void)
 	  m_time_us = 100000; 
     while (true)
     {
-			  hal_clock_hfclk_enable();
-				m_rtc_isr_called = false;
-			  m_time_us += 1600;
-        hal_timer_timeout_set(m_time_us);
-        while ( !m_rtc_isr_called )
-        {
-            cpu_wfe();
-        }
 			  err_code = gpio_check_and_esb_tx();
 			  hal_clock_hfclk_disable();
 			  m_rtc_isr_called = false;
@@ -463,7 +456,14 @@ int main(void)
         {
             cpu_wfe();
         }
-			  
+			  hal_clock_hfclk_enable();
+				m_rtc_isr_called = false;
+			  m_time_us += 1600;
+        hal_timer_timeout_set(m_time_us);
+        while ( !m_rtc_isr_called )
+        {
+            cpu_wfe();
+        }
 			
         // Wait for esb completed and all buttons released before going to system off.
 //        if (esb_completed)
